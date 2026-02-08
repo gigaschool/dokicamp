@@ -1,0 +1,26 @@
+{
+  "name": "tokimemo",
+  "version": "1.0.0",
+  "description": "ヒロインを最初に1人選び、30日間のストーリーを選択肢で進める恋愛シミュレーションです。   ブラウザだけで動作します。",
+  "main": "script.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "gemini:scenes": "node generate_gemini_scenes.js",
+    "gemini:dry": "node generate_gemini_scenes.js --dry-run",
+    "gemini:faces": "node generate_gemini_faces.js",
+    "gemini:faces:dry": "node generate_gemini_faces.js --dry-run",
+    "profiles:build": "node generate_profile_data.js",
+    "gemini:endings": "node generate_gemini_endings.js",
+    "gemini:endings:dry": "node generate_gemini_endings.js --dry-run",
+    "gemini:teaser": "node generate_gemini_teaser.js",
+    "gemini:teaser:dry": "node generate_gemini_teaser.js --dry-run",
+    "balance:sim": "node simulate_route_balance.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}

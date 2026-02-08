@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>どきどきキャンパス</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-shape bg-shape-a" aria-hidden="true"></div>
+  <div class="bg-shape bg-shape-b" aria-hidden="true"></div>
+
+  <section id="openingScreen" class="opening-screen" aria-live="polite">
+    <video
+      id="openingVideo"
+      class="opening-video"
+      autoplay
+      muted
+      playsinline
+      webkit-playsinline
+      x5-playsinline
+      preload="metadata"
+      aria-label="オープニング動画"
+    >
+      <source src="movies/opening_movie.mp4" type="video/mp4">
+    </video>
+    <div class="opening-ui">
+      <p class="opening-kicker">OPENING MOVIE</p>
+      <p id="openingLoading" class="opening-loading">Now Loading...</p>
+      <button id="skipOpeningButton" type="button" class="secondary opening-skip">SKIP</button>
+    </div>
+  </section>
+
+  <section id="startScreen" class="start-screen hidden" aria-live="polite">
+    <div class="start-panel">
+      <p class="start-kicker">INTERACTIVE ROMANCE STORY</p>
+      <h1>どきどきキャンパス</h1>
+      <p id="startLead" class="start-lead">
+        付き合いたいヒロインを選択して、30日間の物語を始めよう。<br>
+        ルートごとにシチュエーションと会話が進みます。
+      </p>
+      <div id="heroinePicker" class="picker-grid"></div>
+      <button id="startButton" type="button" class="start-button" disabled>ヒロインを選択してください</button>
+    </div>
+  </section>
+
+  <main id="appRoot" class="app locked">
+    <header class="topbar">
+      <div class="parameter-row">
+        <div class="status-pill">
+          <span>Day</span>
+          <strong id="dayLabel">1 / 30</strong>
+        </div>
+        <div class="status-pill">
+          <span>親密度</span>
+          <strong id="affectionVal">0</strong>
+        </div>
+        <div class="status-pill">
+          <span>緊張度</span>
+          <strong id="tensionVal">100</strong>
+        </div>
+      </div>
+      <button
+        id="menuToggleButton"
+        type="button"
+        class="menu-toggle"
+        aria-label="メニューを開く"
+        aria-controls="hamburgerMenu"
+        aria-expanded="false"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </header>
+
+    <section class="story-main">
+      <article class="card scene-card single-view">
+        <div class="scene-image-wrap">
+          <section class="meter-overlay" aria-label="ステータスゲージ">
+            <div class="meter-item">
+              <span>親密度</span>
+              <div class="meter">
+                <div id="affectionBar" class="meter-fill affection"></div>
+              </div>
+            </div>
+            <div class="meter-item">
+              <span>緊張度</span>
+              <div class="meter">
+                <div id="tensionBar" class="meter-fill tension"></div>
+              </div>
+            </div>
+          </section>
+          <img id="sceneImage" src="" alt="シチュエーション画像">
+          <div class="scene-overlay">
+            <span id="situationBadge" class="situation-badge">Scene</span>
+            <h3 id="sceneTitle">物語の準備中</h3>
+          </div>
+        </div>
+
+        <div class="dialogue-box">
+          <p id="speakerName" class="speaker-name">Narrator</p>
+          <p id="sceneText" class="scene-text">スタートボタンを押すとストーリーが始まります。</p>
+        </div>
+
+        <div class="choice-grid">
+          <button id="choiceA" type="button">選択肢A</button>
+          <button id="choiceB" type="button">選択肢B</button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <div id="menuBackdrop" class="menu-backdrop hidden" aria-hidden="true"></div>
+
+  <aside id="hamburgerMenu" class="hamburger-menu" aria-hidden="true">
+    <div class="menu-head">
+      <p id="routeTag" class="kicker">ROUTE</p>
+      <button id="menuCloseButton" type="button" class="menu-close secondary">閉じる</button>
+      <h2 id="routeName">ヒロインを選択してください</h2>
+      <p id="routeCatch" class="subtitle">日ごとの選択で結末が変化します。</p>
+    </div>
+
+    <div class="menu-body">
+      <section class="card side-card">
+        <img id="heroineFace" class="heroine-face" src="" alt="ヒロイン画像">
+        <h3 id="heroineName">ヒロイン未選択</h3>
+        <p id="heroineMood" class="heroine-mood">選択すると専用ルートが表示されます。</p>
+
+        <section class="profile-box" aria-label="プロフィール詳細">
+          <h4>プロフィール（docs参照）</h4>
+          <dl class="profile-meta">
+            <div><dt>愛称</dt><dd id="profileNickname">-</dd></div>
+            <div><dt>年齢/学年</dt><dd id="profileAgeGrade">-</dd></div>
+            <div><dt>誕生日</dt><dd id="profileBirthday">-</dd></div>
+            <div><dt>血液型</dt><dd id="profileBloodType">-</dd></div>
+            <div><dt>身長</dt><dd id="profileHeight">-</dd></div>
+            <div><dt>所属</dt><dd id="profileAffiliation">-</dd></div>
+            <div><dt>趣味</dt><dd id="profileHobby">-</dd></div>
+            <div><dt>特技</dt><dd id="profileSpecialty">-</dd></div>
+            <div><dt>好き</dt><dd id="profileLikes">-</dd></div>
+            <div><dt>苦手</dt><dd id="profileDislikes">-</dd></div>
+          </dl>
+          <p id="profilePersonality" class="profile-copy">ヒロインを選択すると性格情報が表示されます。</p>
+          <p id="profileRelation" class="profile-copy">主人公との関係性もここに表示されます。</p>
+          <p id="profileQuote" class="profile-quote"></p>
+          <code id="profileSource" class="profile-source">docs/*.md</code>
+        </section>
+
+        <section class="sound-box" aria-label="サウンド設定">
+          <p>BGM</p>
+          <button id="toggleBgmButton" type="button" class="secondary">BGM: ON</button>
+        </section>
+
+        <div class="replace-box">
+          <p>現在の差し替え先画像</p>
+          <code id="replacePath">assets/scenes/heroine/day-01.png</code>
+        </div>
+
+        <div class="control-grid">
+          <button id="routeSelectButton" type="button" class="secondary">ルート選択へ戻る</button>
+          <button id="clearSaveButton" type="button" class="secondary danger">セーブ削除</button>
+        </div>
+      </section>
+
+      <section class="card feed-card">
+        <h3>ストーリー履歴</h3>
+        <div id="eventFeed" class="feed" aria-live="polite"></div>
+      </section>
+
+      <section id="endingPanel" class="ending hidden" aria-live="polite">
+        <h3 id="endingTitle"></h3>
+        <img id="endingImage" class="ending-image" src="" alt="エンディング画像">
+        <code id="endingImagePath" class="ending-path">assets/endings/heroine-happy.png</code>
+        <p id="endingText"></p>
+        <div class="ending-actions">
+          <button id="replayEndingCinematicButton" type="button" class="secondary">回想演出を再生</button>
+        </div>
+      </section>
+    </div>
+  </aside>
+
+  <section id="endingCinematic" class="ending-cinematic hidden" aria-live="polite">
+    <div id="memoryRain" class="memory-rain" aria-hidden="true"></div>
+    <div class="cinematic-vignette" aria-hidden="true"></div>
+    <div class="cinematic-ui">
+      <p id="cinematicKind" class="cinematic-kind">ENDING</p>
+      <h2 id="cinematicTitle">思い出の回想</h2>
+      <p id="cinematicText" class="cinematic-text">30日間の出来事が胸を巡る。</p>
+
+      <div class="memory-focus">
+        <img id="memoryFocusImage" src="" alt="回想中のシーン画像">
+        <p id="memoryFocusCaption">Day 01</p>
+      </div>
+
+      <div class="cinematic-controls">
+        <button id="closeCinematicButton" type="button" class="secondary">演出を閉じる</button>
+      </div>
+    </div>
+
+    <div id="endingStinger" class="ending-stinger hidden" aria-live="polite" aria-label="次回作予告">
+      <img id="stingerImage" class="stinger-image" src="" alt="次回作予告イメージ">
+      <p id="stingerSequelText" class="stinger-sequel">次回作に続く</p>
+    </div>
+  </section>
+
+  <script src="profiles.generated.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
+
